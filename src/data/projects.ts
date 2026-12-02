@@ -2,6 +2,7 @@ export type CaseStudy = {
   slug: string
   name: string
   tagline: string
+  confidential?: string
   featured?: boolean
   image?: string
   platform?: 'web' | 'mobile'
@@ -54,6 +55,7 @@ export const projects: CaseStudy[] = [
     slug: 'crm-hineni',
     name: 'CRM Hineni',
     tagline: 'Multi-tenant SaaS sales CRM for agencies and small businesses.',
+    confidential: 'Confidential project for Agência Hineni',
     platform: 'web',
     role: 'Founder & Full-Stack Developer at Hineni',
     goal:
@@ -73,6 +75,7 @@ export const projects: CaseStudy[] = [
     slug: 'jarvs-prospect',
     name: 'Jarvs Prospect',
     tagline: 'AI-powered lead generation SaaS for Brazilian businesses.',
+    confidential: 'Confidential project for Agência Hineni',
     platform: 'web',
     role: 'Solo Full-Stack Developer',
     goal:
@@ -94,6 +97,7 @@ export const projects: CaseStudy[] = [
     slug: 'autopilot',
     name: 'Autopilot',
     tagline: 'AI platform that runs a brand’s digital presence.',
+    confidential: 'Confidential project for Agência Hineni',
     platform: 'web',
     role: 'Solo Full-Stack Developer',
     goal:

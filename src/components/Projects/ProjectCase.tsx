@@ -64,6 +64,12 @@ export default function ProjectCase({ project }: { project: CaseStudy }) {
           <p className="mt-2 font-mono text-xs tracking-wide text-ink-faint">
             My Role — <span className="text-ink-muted">{project.role}</span>
           </p>
+          {project.confidential && (
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/[0.07] px-3 py-1 font-mono text-[10px] uppercase tracking-wide text-amber-200/90">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-amber-300" />
+              {project.confidential}
+            </p>
+          )}
         </div>
 
         <div className="flex shrink-0 gap-3">
