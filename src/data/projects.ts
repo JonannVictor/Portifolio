@@ -222,9 +222,8 @@ export const projects: CaseStudy[] = [
       'Persistent trade state and dataset via Supabase',
       'Exchange connectivity via CCXT',
     ],
-    links: {
-      github: 'https://github.com/JonannVictor/IA-Jarvs-trader',
-    },
+    links: {},
+    confidential: 'Private project — code available on request',
   },
   {
     slug: 'hineni',

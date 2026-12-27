@@ -8,7 +8,7 @@ export const profile = {
     projects: '#projects',
     github: 'https://github.com/JonannVictor',
     linkedin:
-      'https://www.linkedin.com/in/jonann-victor-moreira-cardoso-554137285/',
+      'https://www.linkedin.com/in/jonann-victor-moreira-cardoso/',
     email: 'atendimento@hineni.agency',
     whatsapp: 'https://wa.me/5551989100198',
   },
