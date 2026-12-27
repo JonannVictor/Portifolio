@@ -233,13 +233,13 @@ export const projects: CaseStudy[] = [
     platform: 'web',
     role: 'Founder & Full-Stack Developer',
     goal:
-      'Growing businesses need a website, social media, and paid campaigns to work together, but usually end up piecing them together from different freelancers and tools that were never designed to talk to each other.',
+      'Growing businesses need custom websites and systems that work together — software, automation, APIs and integrations — but usually end up piecing them together from different freelancers and tools that were never designed to talk to each other.',
     solution:
       "Designed and built Hineni's own site as both the agency's storefront and its lead-generation funnel: service pages, a free strategic diagnosis flow, and a clear four-stage process, shipped on Next.js and deployed on Vercel for speed and reliability. The site doubles as a live demonstration of the same technical quality the agency sells to clients — it is the primary channel bringing in new business nationally.",
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     keyFeatures: [
       'Free strategic diagnosis funnel for lead generation',
-      'Service pages for web development, social media, and paid ads',
+      'Service pages for custom websites, systems, automation, APIs and integrations',
       'Four-stage engagement process: diagnosis, structuring, execution, growth',
       'Remote service delivery across Brazil',
       'Deployed on Vercel with Next.js for fast, reliable delivery',

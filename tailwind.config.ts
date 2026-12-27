@@ -25,7 +25,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Satoshi"', 'system-ui', 'sans-serif'],
+        display: ['"Archivo"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       backgroundImage: {

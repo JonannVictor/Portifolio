@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Jonann Victor',
-  role: 'Full-Stack Developer',
+  role: 'Full-Stack Developer Jr',
   affiliation: 'Founder at Hineni',
   stack: ['React', 'Next.js', 'TypeScript', 'Node.js'],
   resumeUrl: '/resume.pdf',
