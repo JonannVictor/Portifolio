@@ -104,7 +104,7 @@ function SectionHead({ index, label, title, sub }: { index: string; label: strin
         </div>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-6 max-w-4xl text-[40px] font-black leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-7xl">{title}</h2>
+        <h2 className="mt-6 max-w-4xl text-[34px] font-black leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-6xl">{title}</h2>
       </Reveal>
       {sub && <Reveal delay={0.16}><p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">{sub}</p></Reveal>}
     </div>
@@ -210,7 +210,7 @@ function Hero() {
           <p className="mb-5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.22em] text-[#EBC06A] sm:text-xs sm:tracking-[0.34em]">
             <LineReveal delay={0.25}>Jonann Victor — Portfólio ©2026</LineReveal>
           </p>
-          <h1 className="max-w-[14ch] text-[11.8vw] font-black uppercase leading-[0.94] tracking-[-0.035em] sm:text-[10.5vw] lg:text-[6.9rem] xl:text-[7.8rem]">
+          <h1 className="max-w-[14ch] text-[9vw] font-black uppercase leading-[0.98] tracking-[-0.035em] sm:text-[8vw] lg:text-[5.2rem] xl:text-[5.9rem]">
             <LineReveal delay={0.35}>Construindo</LineReveal>
             <LineReveal delay={0.47}>
               <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">software</span>
@@ -298,7 +298,7 @@ function Models() {
                 <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#D9A441]">
                   <span>(01)</span><span className="h-px w-14 bg-[#D9A441]/60" /><span className="leading-relaxed">Vitrine ao vivo — continue rolando</span>
                 </div>
-                <h2 className="mt-4 text-[38px] font-black leading-[1.02] tracking-[-0.03em] sm:mt-5 sm:text-6xl lg:text-7xl">
+                <h2 className="mt-4 text-[33px] font-black leading-[1.05] tracking-[-0.03em] sm:mt-5 sm:text-5xl lg:text-6xl">
                   11 modelos,<br /><span className="font-serif font-normal italic text-[#EBC06A]">funcionando online.</span>
                 </h2>
               </div>
@@ -506,7 +506,7 @@ function Stack() {
             <div className="flex items-baseline gap-6 whitespace-nowrap px-14 py-2 lg:px-24">
               <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#D9A441]">{label}</span>
               {items.map(item => (
-                <span key={item} className="text-4xl font-black leading-[1.12] tracking-tight text-white/90 transition hover:text-[#EBC06A] sm:text-6xl">
+                <span key={item} className="text-[32px] font-black leading-[1.12] tracking-tight text-white/90 transition hover:text-[#EBC06A] sm:text-5xl">
                   {item}<span className="ml-6 text-[#D9A441]">·</span>
                 </span>
               ))}
@@ -605,7 +605,7 @@ function Footer() {
       <motion.div style={{ y }} className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-28 text-center lg:px-12">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#D9A441]">(06) — Entre em contato</p>
-          <h2 className="mx-auto mt-7 max-w-5xl text-[12.5vw] font-black uppercase leading-[0.96] tracking-[-0.03em] sm:text-8xl lg:text-[9rem]">
+          <h2 className="mx-auto mt-7 max-w-5xl text-[9.5vw] font-black uppercase leading-[1] tracking-[-0.03em] sm:text-7xl lg:text-[6.8rem]">
             Vamos construir<br />
             <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">algo</span> incrível
           </h2>
