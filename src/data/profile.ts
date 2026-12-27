@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Jonann Victor',
   role: 'Full-Stack Developer Jr',
-  affiliation: 'Founder at Hineni',
+  affiliation: 'Fundador da Hineni',
   stack: ['React', 'Next.js', 'TypeScript', 'Node.js'],
   resumeUrl: '/resume.pdf',
   links: {
@@ -15,8 +15,8 @@ export const profile = {
 } as const
 
 export const heroHeadline = [
-  'Building software',
-  'that solves',
-  'real business',
-  'problems.',
+  'Construindo software',
+  'que resolve',
+  'problemas reais',
+  'de empresas.',
 ] as const

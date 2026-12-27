@@ -18,10 +18,10 @@ const featured = ordered.slice(0, 4)
 const rest = ordered.slice(4)
 
 const models = [
-  { name: 'Academia', en: 'Gym', img: 'projects/modelo-academia.png', href: 'https://previews.hineni.agency/academia', note: 'Enrollment, plans and class schedule' },
-  { name: 'Lancheria', en: 'Restaurant', img: 'projects/modelo-lancheria.png', href: 'https://previews.hineni.agency/lancheria', note: 'Digital menu with cart and checkout' },
-  { name: 'Veículos', en: 'Vehicles', img: 'projects/modelo-veiculos.png', href: 'https://previews.hineni.agency/veiculos', note: 'Inventory with technical sheets' },
-  { name: 'Salão', en: 'Salon', img: 'projects/modelo-salao.png', href: 'https://previews.hineni.agency/salao', note: 'Online booking and services' },
+  { name: 'Academia', en: 'Academia', img: 'projects/modelo-academia.png', href: 'https://previews.hineni.agency/academia', note: 'Matrículas, planos e grade de aulas' },
+  { name: 'Lancheria', en: 'Lancheria', img: 'projects/modelo-lancheria.png', href: 'https://previews.hineni.agency/lancheria', note: 'Cardápio digital com carrinho e checkout' },
+  { name: 'Veículos', en: 'Veículos', img: 'projects/modelo-veiculos.png', href: 'https://previews.hineni.agency/veiculos', note: 'Estoque com fichas técnicas' },
+  { name: 'Salão', en: 'Salão', img: 'projects/modelo-salao.png', href: 'https://previews.hineni.agency/salao', note: 'Agendamento online e serviços' },
 ]
 const modelNames = ['Salão', 'Veículos', 'Vidraçaria', 'Lancheria', 'Academia', 'Clínica', 'Pet', 'Moda', 'Móveis', 'Loja', 'Mecânica']
 
@@ -117,7 +117,7 @@ function Nav() {
   const [open, setOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 })
-  const links = [['Work', '#projects'], ['Models', '#models'], ['Process', '#process'], ['Why me', '#why-work-with-me'], ['Contact', '#contact']]
+  const links = [['Trabalhos', '#projects'], ['Modelos', '#models'], ['Processo', '#process'], ['Por que eu', '#why-work-with-me'], ['Contato', '#contact']]
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="border-b border-white/[0.07] bg-[#04070F]/90 backdrop-blur-xl">
@@ -137,7 +137,7 @@ function Nav() {
               </a>
             ))}
             <a href={withBase(profile.resumeUrl)} download className="inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 font-bold text-[#07101F] transition hover:-translate-y-0.5 hover:bg-[#EBC06A]">
-              Resume <Download className="h-4 w-4" />
+              Currículo <Download className="h-4 w-4" />
             </a>
           </nav>
           <button aria-label="Menu" onClick={() => setOpen(!open)} className="rounded-full border border-white/15 p-2.5 lg:hidden">
@@ -147,7 +147,7 @@ function Nav() {
         {open && (
           <nav className="border-t border-white/10 px-5 py-3 lg:hidden">
             {links.map(([l, h]) => <a key={h} onClick={() => setOpen(false)} href={h} className="block py-3 text-xl font-bold">{l}</a>)}
-            <a href={withBase(profile.resumeUrl)} download onClick={() => setOpen(false)} className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 font-bold text-[#07101F]">Resume <Download className="h-4 w-4" /></a>
+            <a href={withBase(profile.resumeUrl)} download onClick={() => setOpen(false)} className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 font-bold text-[#07101F]">Currículo <Download className="h-4 w-4" /></a>
           </nav>
         )}
       </div>
@@ -199,23 +199,23 @@ function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            Open to junior / internship roles
+            Aberto a vagas júnior / estágio
           </span>
           <span className="hidden rounded-full border border-white/15 bg-black/30 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70 backdrop-blur-md sm:inline-flex">
-            Três Coroas · Brazil · Remote
+            Três Coroas · Brasil · Remoto
           </span>
         </motion.div>
 
         <motion.div style={{ x: titleX }}>
           <p className="mb-5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.22em] text-[#EBC06A] sm:text-xs sm:tracking-[0.34em]">
-            <LineReveal delay={0.25}>Jonann Victor — Portfolio ©2026</LineReveal>
+            <LineReveal delay={0.25}>Jonann Victor — Portfólio ©2026</LineReveal>
           </p>
           <h1 className="max-w-[14ch] text-[11.8vw] font-black uppercase leading-[0.94] tracking-[-0.035em] sm:text-[10.5vw] lg:text-[6.9rem] xl:text-[7.8rem]">
-            <LineReveal delay={0.35}>Building</LineReveal>
+            <LineReveal delay={0.35}>Construindo</LineReveal>
             <LineReveal delay={0.47}>
               <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">software</span>
             </LineReveal>
-            <LineReveal delay={0.59}>that works</LineReveal>
+            <LineReveal delay={0.59}>que funciona</LineReveal>
           </h1>
         </motion.div>
 
@@ -225,9 +225,9 @@ function Hero() {
             transition={{ duration: 0.85, delay: 0.85, ease: EASE }}
             className="max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg"
           >
-            I'm a <strong className="text-white">Full-Stack Developer Jr</strong> and Founder at Agência Hineni.
-            I build websites, SaaS products, APIs and automations that solve real business problems —
-            with React, Next.js, TypeScript, Node.js and SQL.
+            Sou <strong className="text-white">Full-Stack Developer Jr</strong> e fundador da Agência Hineni.
+            Construo sites, produtos SaaS, APIs e automações que resolvem problemas reais de empresas —
+            com React, Next.js, TypeScript, Node.js e SQL.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}
@@ -235,10 +235,10 @@ function Hero() {
             className="flex flex-wrap gap-3 lg:justify-end"
           >
             <a href="#projects" className="group inline-flex items-center gap-2.5 rounded-full bg-[#D9A441] px-7 py-4 font-bold text-[#07101F] transition hover:-translate-y-0.5 hover:bg-[#EBC06A]">
-              See my work <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
+              Veja meu trabalho <ArrowDown className="h-4 w-4 transition group-hover:translate-y-0.5" />
             </a>
             <a href="https://github.com/JonannVictor/hineni-modelos" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-black/30 px-7 py-4 font-bold backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#D9A441]/70 hover:text-[#EBC06A]">
-              11 live models <ArrowUpRight className="h-4 w-4" />
+              11 modelos ao vivo <ArrowUpRight className="h-4 w-4" />
             </a>
           </motion.div>
         </div>
@@ -249,9 +249,9 @@ function Hero() {
           className="mt-7 grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 bg-black/30 backdrop-blur-md"
         >
           {[
-            { value: <Counter to={11} />, label: 'Live segment models' },
-            { value: <Counter to={10} suffix="+" />, label: 'Products & case studies' },
-            { value: <Counter to={3} />, label: 'SaaS systems in production' },
+            { value: <Counter to={11} />, label: 'Modelos de segmentos ao vivo' },
+            { value: <Counter to={10} suffix="+" />, label: 'Produtos e estudos de caso' },
+            { value: <Counter to={3} />, label: 'Sistemas SaaS em produção' },
           ].map(stat => (
             <div key={stat.label} className="px-4 py-4 sm:px-7">
               <div className="text-3xl font-black tracking-tight text-white sm:text-4xl">{stat.value}</div>
@@ -296,14 +296,14 @@ function Models() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#D9A441]">
-                  <span>(01)</span><span className="h-px w-14 bg-[#D9A441]/60" /><span className="leading-relaxed">Live showcase — keep scrolling</span>
+                  <span>(01)</span><span className="h-px w-14 bg-[#D9A441]/60" /><span className="leading-relaxed">Vitrine ao vivo — continue rolando</span>
                 </div>
                 <h2 className="mt-4 text-[38px] font-black leading-[1.02] tracking-[-0.03em] sm:mt-5 sm:text-6xl lg:text-7xl">
-                  11 models,<br /><span className="font-serif font-normal italic text-[#EBC06A]">working online.</span>
+                  11 modelos,<br /><span className="font-serif font-normal italic text-[#EBC06A]">funcionando online.</span>
                 </h2>
               </div>
               <a href="https://github.com/JonannVictor/hineni-modelos" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold transition hover:border-[#D9A441]/70 hover:text-[#EBC06A]">
-                Showcase repo <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                Repositório da vitrine <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </div>
@@ -333,9 +333,9 @@ function Models() {
               href="https://www.hineni.agency/exemplos" target="_blank" rel="noreferrer"
               className="group flex w-[70vw] shrink-0 flex-col justify-between rounded-[26px] border border-[#D9A441]/45 bg-gradient-to-br from-[#D9A441]/22 via-[#0A1120] to-[#0A1120] p-7 sm:w-[42vw] lg:w-[28vw]"
             >
-              <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#EBC06A]">+7 more segments</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#EBC06A]">+7 outros segmentos</span>
               <span>
-                <span className="block text-[32px] font-black leading-[1.02] tracking-tight sm:text-4xl">See all<br />11 models</span>
+                <span className="block text-[32px] font-black leading-[1.02] tracking-tight sm:text-4xl">Veja todos<br />os 11 modelos</span>
                 <span className="mt-4 inline-flex items-center gap-2 font-bold text-[#EBC06A]">hineni.agency/exemplos <ArrowUpRight className="h-5 w-5 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
               </span>
             </a>
@@ -346,7 +346,7 @@ function Models() {
               <motion.div className="h-px origin-left bg-[#D9A441]" style={{ scaleX: barScale }} />
             </div>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-8 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
-              <span className="shrink-0 text-[#D9A441]/80">Scroll →</span><span className="min-w-0">{modelNames.join(' · ')}</span>
+              <span className="shrink-0 text-[#D9A441]/80">Role →</span><span className="min-w-0">{modelNames.join(' · ')}</span>
             </div>
           </div>
         </div>
@@ -371,8 +371,8 @@ function ParallaxImage({ src, alt, className }: { src: string; alt: string; clas
 function CaseDetails({ p }: { p: CaseStudy }) {
   return (
     <div className="space-y-5 text-[15px] leading-relaxed text-white/70">
-      <p><strong className="text-white">Problem.</strong> {p.goal}</p>
-      <p><strong className="text-white">Solution.</strong> {p.solution}</p>
+      <p><strong className="text-white">Problema.</strong> {p.goal}</p>
+      <p><strong className="text-white">Solução.</strong> {p.solution}</p>
       <ul className="grid gap-2.5 sm:grid-cols-2">
         {p.keyFeatures.map(f => (
           <li key={f} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-[#D9A441]" />{f}</li>
@@ -398,7 +398,7 @@ function FeaturedProject({ p, index }: { p: CaseStudy; index: number }) {
             </span>
             {p.confidential && (
               <span className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3.5 py-1.5 text-[11px] font-semibold text-white/90 backdrop-blur">
-                <Lock className="h-3 w-3" /> Private
+                <Lock className="h-3 w-3" /> Privado
               </span>
             )}
           </div>
@@ -418,7 +418,7 @@ function FeaturedProject({ p, index }: { p: CaseStudy; index: number }) {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {p.links.demo && (
                 <a href={p.links.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#07101F] transition hover:-translate-y-0.5 hover:bg-[#EBC06A]">
-                  Live project <ArrowUpRight className="h-4 w-4" />
+                  Projeto ao vivo <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
               {p.links.github && (
@@ -427,7 +427,7 @@ function FeaturedProject({ p, index }: { p: CaseStudy; index: number }) {
                 </a>
               )}
               <button onClick={() => setOpen(!open)} className="inline-flex items-center gap-2 px-2 py-3 text-sm font-bold text-[#EBC06A]">
-                {open ? 'Hide case' : 'Read case'}
+                {open ? 'Ocultar case' : 'Ler o case'}
                 <ArrowDown className={`h-4 w-4 transition duration-500 ${open ? 'rotate-180' : ''}`} />
               </button>
             </div>
@@ -468,7 +468,7 @@ function IndexProject({ p, index }: { p: CaseStudy; index: number }) {
           <div>
             <CaseDetails p={p} />
             <div className="mt-6 flex flex-wrap gap-3">
-              {p.links.demo && <a href={p.links.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#07101F] transition hover:bg-[#EBC06A]">Live project <ArrowUpRight className="h-4 w-4" /></a>}
+              {p.links.demo && <a href={p.links.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#07101F] transition hover:bg-[#EBC06A]">Projeto ao vivo <ArrowUpRight className="h-4 w-4" /></a>}
               {p.links.github && <a href={p.links.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold transition hover:border-[#D9A441]/70 hover:text-[#EBC06A]">Code <Github className="h-4 w-4" /></a>}
               {p.confidential && <span className="self-center text-sm text-white/50">{p.confidential}</span>}
             </div>
@@ -492,13 +492,13 @@ function Stack() {
   const rows: [string, string[]][] = [
     ['Frontend', ['React', 'Next.js', 'TypeScript', 'Tailwind CSS']],
     ['Backend', ['Node.js', 'Express', 'REST APIs', 'SQL']],
-    ['Data & Cloud', ['PostgreSQL', 'Supabase', 'Vercel', 'Render']],
-    ['Craft', ['Git', 'Framer Motion', 'UI Design', 'Automation']],
+    ['Dados & Cloud', ['PostgreSQL', 'Supabase', 'Vercel', 'Render']],
+    ['Craft', ['Git', 'Framer Motion', 'UI Design', 'Automação']],
   ]
   return (
     <section className="relative overflow-hidden border-y border-white/10 bg-[#060B16] py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 lg:px-12">
-        <SectionHead index="03" label="Stack" title={<>Tools I ship <span className="font-serif font-normal italic text-[#EBC06A]">with.</span></>} />
+        <SectionHead index="03" label="Stack" title={<>Ferramentas que eu <span className="font-serif font-normal italic text-[#EBC06A]">domino.</span></>} />
       </div>
       <div className="mt-14 space-y-1">
         {rows.map(([label, items], i) => (
@@ -520,19 +520,19 @@ function Stack() {
 
 function Process() {
   const steps: [string, string][] = [
-    ['Discovery', 'Understand the real problem, the users, and the constraints before writing a single line of code.'],
-    ['Architecture', "Design a system that's simple to reason about today and easy to extend tomorrow."],
-    ['Development', 'Ship clean, typed, tested code — iterating in small, reviewable increments.'],
-    ['Deployment', 'Ship to production with CI/CD, monitoring, and a clear rollback path.'],
+    ['Descoberta', 'Entender o problema real, os usuários e as restrições antes de escrever uma única linha de código.'],
+    ['Arquitetura', 'Desenhar um sistema simples de entender hoje e fácil de evoluir amanhã.'],
+    ['Desenvolvimento', 'Entregar código limpo, tipado e testado — iterando em incrementos pequenos e revisáveis.'],
+    ['Deploy', 'Subir para produção com CI/CD, monitoramento e um caminho claro de rollback.'],
   ]
   const journey: [string, boolean][] = [
-    ['Founded Hineni', false],
-    ['Started building software for businesses', false],
-    ['Systems Analysis & Development — current', true],
+    ['Fundei a Hineni', false],
+    ['Comecei a construir software para empresas', false],
+    ['Análise e Desenvolvimento de Sistemas — cursando', true],
   ]
   return (
     <section id="process" className="mx-auto max-w-[1440px] px-5 py-24 lg:px-12 lg:py-32">
-      <SectionHead index="04" label="How I work" title={<>How I build <span className="font-serif font-normal italic text-[#EBC06A]">software.</span></>} />
+      <SectionHead index="04" label="Como eu trabalho" title={<>Como eu construo <span className="font-serif font-normal italic text-[#EBC06A]">software.</span></>} />
       <div className="mt-14">
         {steps.map(([title, desc], i) => (
           <Reveal key={title} delay={i * 0.05}>
@@ -545,14 +545,14 @@ function Process() {
         ))}
       </div>
       <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal><h3 className="text-4xl font-black tracking-tight">The journey<br />so far</h3></Reveal>
+        <Reveal><h3 className="text-4xl font-black tracking-tight">A jornada<br />até aqui</h3></Reveal>
         <ul>
           {journey.map(([t, current], i) => (
             <Reveal key={t} delay={i * 0.07}>
               <li className="flex items-center gap-4 border-b border-white/10 py-6">
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${current ? 'bg-[#D9A441] shadow-[0_0_18px_rgba(217,164,65,0.9)]' : 'bg-white/30'}`} />
                 <span className="text-lg font-semibold sm:text-xl">{t}</span>
-                {current && <span className="ml-auto rounded-full border border-[#D9A441]/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#EBC06A]">Current</span>}
+                {current && <span className="ml-auto rounded-full border border-[#D9A441]/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#EBC06A]">Atual</span>}
               </li>
             </Reveal>
           ))}
@@ -564,15 +564,15 @@ function Process() {
 
 function Why() {
   const reasons: [string, string][] = [
-    ['End-to-End Development', 'From database schema to deployed UI — I own the full stack, not just a slice of it.'],
-    ['Scalable Architecture', 'Systems built to handle real growth, not just the demo — clean boundaries, typed contracts, sane defaults.'],
-    ['Business-Focused Solutions', 'Every technical decision is weighed against what actually moves the business forward.'],
-    ['Clear Communication', 'Direct updates, realistic timelines, no jargon — you always know exactly where the project stands.'],
+    ['Desenvolvimento ponta a ponta', 'Do schema do banco de dados à UI em produção — eu domino a stack inteira, não só um pedaço dela.'],
+    ['Arquitetura escalável', 'Sistemas feitos para crescer de verdade, não só para a demo — fronteiras claras, contratos tipados e padrões sensatos.'],
+    ['Soluções focadas no negócio', 'Cada decisão técnica é pesada pelo que realmente faz a empresa avançar.'],
+    ['Comunicação clara', 'Atualizações diretas, prazos realistas, sem enrolação — você sempre sabe exatamente em que pé está o projeto.'],
   ]
   return (
     <section id="why-work-with-me" className="border-t border-white/10 bg-white/[0.018]">
       <div className="mx-auto max-w-[1440px] px-5 py-24 lg:px-12 lg:py-32">
-        <SectionHead index="05" label="The difference" title={<>Why work <span className="font-serif font-normal italic text-[#EBC06A]">with me.</span></>} />
+        <SectionHead index="05" label="O diferencial" title={<>Por que trabalhar <span className="font-serif font-normal italic text-[#EBC06A]">comigo.</span></>} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[26px] border border-white/10 bg-white/10 sm:grid-cols-2">
           {reasons.map(([title, desc], i) => (
             <Reveal key={title} delay={i * 0.06} className="bg-[#070D19]">
@@ -604,22 +604,22 @@ function Footer() {
       <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[#D9A441]/12 blur-[130px]" />
       <motion.div style={{ y }} className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-28 text-center lg:px-12">
         <Reveal>
-          <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#D9A441]">(06) — Get in touch</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#D9A441]">(06) — Entre em contato</p>
           <h2 className="mx-auto mt-7 max-w-5xl text-[12.5vw] font-black uppercase leading-[0.96] tracking-[-0.03em] sm:text-8xl lg:text-[9rem]">
-            Let's build<br />
-            <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">something</span> amazing
+            Vamos construir<br />
+            <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">algo</span> incrível
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-white/60">
-            Have a project in mind, a junior role, or just want to talk shop? I'm always open to a good conversation.
+            Tem um projeto em mente, uma vaga júnior ou só quer trocar uma ideia? Estou sempre aberto a uma boa conversa.
           </p>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href={profile.links.whatsapp} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 rounded-full bg-[#D9A441] px-8 py-4 font-bold text-[#07101F] transition hover:-translate-y-0.5 hover:bg-[#EBC06A]">
-              Say hello <ArrowUpRight className="h-4 w-4" />
+              Diga olá <ArrowUpRight className="h-4 w-4" />
             </a>
             <a href={withBase(profile.resumeUrl)} download className="inline-flex items-center gap-2.5 rounded-full border border-white/20 px-8 py-4 font-bold transition hover:-translate-y-0.5 hover:border-[#D9A441]/70 hover:text-[#EBC06A]">
-              Download resume <Download className="h-4 w-4" />
+              Baixar currículo <Download className="h-4 w-4" />
             </a>
           </div>
           <div className="mt-10 flex justify-center gap-3">
@@ -635,8 +635,8 @@ function Footer() {
           </div>
         </Reveal>
         <div className="mt-24 flex flex-col justify-between gap-2 border-t border-white/10 pt-7 text-left font-mono text-xs text-white/40 sm:flex-row lg:pr-28">
-          <p>© {year} {profile.name}. All rights reserved.</p>
-          <p>Built with React, TypeScript & Tailwind CSS.</p>
+          <p>© {year} {profile.name}. Todos os direitos reservados.</p>
+          <p>Feito com React, TypeScript e Tailwind CSS.</p>
         </div>
       </motion.div>
     </footer>
@@ -663,21 +663,21 @@ export default function App() {
 
       <main>
         <Hero />
-        <Marquee dark items={['React', 'Next.js', 'TypeScript', 'Node.js', 'SQL', 'SaaS', 'APIs', 'Automation']} />
+        <Marquee dark items={['React', 'Next.js', 'TypeScript', 'Node.js', 'SQL', 'SaaS', 'APIs', 'Automação']} />
         <Models />
 
         <section id="projects" className="mx-auto max-w-[1440px] px-5 py-24 lg:px-12 lg:py-32">
           <SectionHead
-            index="02" label="Selected work"
-            title={<>Products built for <span className="font-serif font-normal italic text-[#EBC06A]">real operations.</span></>}
-            sub="Hineni's own systems first: agency site and models, CRM, lead generation and AI content operations. Private code stays private; the work and decisions are documented."
+            index="02" label="Trabalhos selecionados"
+            title={<>Produtos feitos para <span className="font-serif font-normal italic text-[#EBC06A]">operações reais.</span></>}
+            sub="Primeiro os sistemas da própria Hineni: site da agência e modelos, CRM, geração de leads e operação de conteúdo com IA. Código privado continua privado; o trabalho e as decisões estão documentados."
           />
           <div className="mt-8">
             {featured.map((p, i) => <FeaturedProject key={p.slug} p={p} index={i} />)}
           </div>
           <Reveal className="mb-2 mt-20">
             <h3 className="flex items-baseline gap-4 text-4xl font-black tracking-tight">
-              More projects <span className="font-mono text-sm font-normal text-[#D9A441]">({rest.length})</span>
+              Mais projetos <span className="font-mono text-sm font-normal text-[#D9A441]">({rest.length})</span>
             </h3>
           </Reveal>
           <div className="border-b border-white/10">
@@ -688,7 +688,7 @@ export default function App() {
         <Stack />
         <Process />
         <Why />
-        <Marquee items={['Open to work', 'Junior / Internship', 'Remote', 'React', 'Next.js', 'TypeScript']} />
+        <Marquee items={['Aberto a trabalho', 'Júnior / Estágio', 'Remoto', 'React', 'Next.js', 'TypeScript']} />
       </main>
       <Footer />
     </div>
