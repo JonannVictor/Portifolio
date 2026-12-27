@@ -43,7 +43,7 @@ function Reveal({ children, delay = 0, className }: { children: React.ReactNode;
 
 function LineReveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
-    <span className={`block overflow-hidden pb-[0.08em] -mb-[0.08em] ${className ?? ''}`}>
+    <span className={`block overflow-hidden pb-[0.16em] -mb-[0.16em] pr-[0.06em] -mr-[0.06em] ${className ?? ''}`}>
       <motion.span
         className="block"
         initial={{ y: '112%' }}
@@ -104,7 +104,7 @@ function SectionHead({ index, label, title, sub }: { index: string; label: strin
         </div>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-6 max-w-4xl text-[42px] font-black leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">{title}</h2>
+        <h2 className="mt-6 max-w-4xl text-[40px] font-black leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-7xl">{title}</h2>
       </Reveal>
       {sub && <Reveal delay={0.16}><p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/60">{sub}</p></Reveal>}
     </div>
@@ -125,8 +125,8 @@ function Nav() {
           <a href="#top" className="group flex items-center gap-3">
             <img src={withBase('branding/hineni-logo.jpg')} alt="" className="h-10 w-10 rounded-full object-cover ring-1 ring-[#D9A441]/60 transition duration-500 group-hover:rotate-[8deg]" />
             <span className="leading-none">
-              <strong className="block text-[15px] font-black tracking-[0.08em]">JONANN VICTOR</strong>
-              <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.24em] text-[#D9A441]">Full-Stack Developer Jr</span>
+              <strong className="block whitespace-nowrap text-[15px] font-black tracking-[0.08em]">JONANN VICTOR</strong>
+              <span className="mt-1 block whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-[#D9A441] sm:text-[10px] sm:tracking-[0.24em]">Full-Stack Developer Jr</span>
             </span>
           </a>
           <nav className="hidden items-center gap-9 text-sm text-white/70 lg:flex">
@@ -194,7 +194,7 @@ function Hero() {
           transition={{ duration: 0.8, delay: 0.05, ease: EASE }}
           className="mb-10 flex flex-wrap items-center gap-3 lg:mb-14"
         >
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/40 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/40 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.13em] text-white/90 backdrop-blur-md sm:text-[11px] sm:tracking-[0.2em]">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
@@ -207,10 +207,10 @@ function Hero() {
         </motion.div>
 
         <motion.div style={{ x: titleX }}>
-          <p className="mb-5 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.22em] text-[#EBC06A] sm:text-xs sm:tracking-[0.34em]">
+          <p className="mb-5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.22em] text-[#EBC06A] sm:text-xs sm:tracking-[0.34em]">
             <LineReveal delay={0.25}>Jonann Victor — Portfolio ©2026</LineReveal>
           </p>
-          <h1 className="max-w-[11ch] text-[13.8vw] font-black uppercase leading-[0.86] tracking-[-0.035em] sm:text-[11.5vw] lg:text-[6.9rem] xl:text-[7.8rem]">
+          <h1 className="max-w-[14ch] text-[11.8vw] font-black uppercase leading-[0.94] tracking-[-0.035em] sm:text-[10.5vw] lg:text-[6.9rem] xl:text-[7.8rem]">
             <LineReveal delay={0.35}>Building</LineReveal>
             <LineReveal delay={0.47}>
               <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">software</span>
@@ -255,7 +255,7 @@ function Hero() {
           ].map(stat => (
             <div key={stat.label} className="px-4 py-4 sm:px-7">
               <div className="text-3xl font-black tracking-tight text-white sm:text-4xl">{stat.value}</div>
-              <div className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/60 sm:text-[11px]">{stat.label}</div>
+              <div className="mt-1.5 font-mono text-[9px] uppercase leading-relaxed tracking-[0.12em] text-white/60 sm:text-[11px] sm:tracking-[0.18em]">{stat.label}</div>
             </div>
           ))}
         </motion.div>
@@ -277,7 +277,12 @@ function Models() {
     }
     measure()
     window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
+    // browser translation rewrites text and widens the track: remeasure
+    const ro = typeof ResizeObserver !== 'undefined' && trackRef.current ? new ResizeObserver(measure) : null
+    if (ro && trackRef.current) ro.observe(trackRef.current)
+    const mo = new MutationObserver(measure)
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true })
+    return () => { window.removeEventListener('resize', measure); ro?.disconnect(); mo.disconnect() }
   }, [])
   const { scrollYProgress } = useScroll({ target: ref })
   const x = useTransform(scrollYProgress, [0, 1], [0, -shift])
@@ -286,14 +291,14 @@ function Models() {
   return (
     <section id="models" className="relative">
       <div ref={ref} className="relative h-[280vh]">
-        <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-8 pt-24">
+        <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-20 sm:pb-8 sm:pt-24">
           <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-12">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#D9A441]">
                   <span>(01)</span><span className="h-px w-14 bg-[#D9A441]/60" /><span className="leading-relaxed">Live showcase — keep scrolling</span>
                 </div>
-                <h2 className="mt-5 text-[42px] font-black leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+                <h2 className="mt-4 text-[38px] font-black leading-[1.02] tracking-[-0.03em] sm:mt-5 sm:text-6xl lg:text-7xl">
                   11 models,<br /><span className="font-serif font-normal italic text-[#EBC06A]">working online.</span>
                 </h2>
               </div>
@@ -303,7 +308,7 @@ function Models() {
             </div>
           </div>
 
-          <motion.div ref={trackRef} style={{ x }} className="mt-10 flex w-max gap-5 pl-5 pr-5 lg:mt-12 lg:pl-12 lg:pr-12">
+          <motion.div ref={trackRef} style={{ x }} className="mt-6 flex w-max gap-5 pl-5 pr-5 sm:mt-10 lg:mt-12 lg:pl-12 lg:pr-12">
             {models.map((m, i) => (
               <a
                 key={m.name} href={m.href} target="_blank" rel="noreferrer"
@@ -330,7 +335,7 @@ function Models() {
             >
               <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#EBC06A]">+7 more segments</span>
               <span>
-                <span className="block text-4xl font-black leading-[0.98] tracking-tight">See all<br />11 models</span>
+                <span className="block text-[32px] font-black leading-[1.02] tracking-tight sm:text-4xl">See all<br />11 models</span>
                 <span className="mt-4 inline-flex items-center gap-2 font-bold text-[#EBC06A]">hineni.agency/exemplos <ArrowUpRight className="h-5 w-5 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
               </span>
             </a>
@@ -498,10 +503,10 @@ function Stack() {
       <div className="mt-14 space-y-1">
         {rows.map(([label, items], i) => (
           <DriftRow key={label} range={i % 2 === 0 ? 36 : -36}>
-            <div className="flex items-baseline gap-6 whitespace-nowrap px-14 lg:px-24">
+            <div className="flex items-baseline gap-6 whitespace-nowrap px-14 py-2 lg:px-24">
               <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#D9A441]">{label}</span>
               {items.map(item => (
-                <span key={item} className="text-4xl font-black tracking-tight text-white/90 transition hover:text-[#EBC06A] sm:text-6xl">
+                <span key={item} className="text-4xl font-black leading-[1.12] tracking-tight text-white/90 transition hover:text-[#EBC06A] sm:text-6xl">
                   {item}<span className="ml-6 text-[#D9A441]">·</span>
                 </span>
               ))}
@@ -600,7 +605,7 @@ function Footer() {
       <motion.div style={{ y }} className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-28 text-center lg:px-12">
         <Reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#D9A441]">(06) — Get in touch</p>
-          <h2 className="mx-auto mt-7 max-w-5xl text-[15vw] font-black uppercase leading-[0.88] tracking-[-0.03em] sm:text-8xl lg:text-[9rem]">
+          <h2 className="mx-auto mt-7 max-w-5xl text-[12.5vw] font-black uppercase leading-[0.96] tracking-[-0.03em] sm:text-8xl lg:text-[9rem]">
             Let's build<br />
             <span className="font-serif font-normal normal-case italic tracking-normal text-[#EBC06A]">something</span> amazing
           </h2>
