@@ -170,20 +170,21 @@ function Hero() {
       {/* dark background behind the text (left) */}
       <div className="absolute inset-0 -z-20 bg-[#04070F]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(720px_420px_at_18%_38%,rgba(217,164,65,0.16),transparent_65%)]" />
-      {/* portrait occupying the right side, blending into the dark background */}
+      {/* cut-out portrait (transparent PNG-style) on the right, over the dark background */}
+      <div className="absolute inset-y-0 right-0 -z-10 w-[70%] bg-[radial-gradient(560px_560px_at_72%_42%,rgba(217,164,65,0.20),transparent_68%)] lg:w-[52%]" />
       <motion.div
-        className="absolute right-0 top-0 -z-10 h-[52%] w-[82%] sm:inset-y-0 sm:h-auto sm:w-[56%] lg:w-[46%]"
+        className="absolute bottom-0 right-0 -z-10 h-[54%] w-[86%] sm:h-[78%] sm:w-[58%] lg:h-[94%] lg:w-[46%]"
         style={{ y: photoY, scale: photoScale }}
       >
         <img
-          src={withBase('jonann.jpg')}
+          src={withBase('jonann-cutout.webp')}
           alt="Jonann Victor"
-          className="h-full w-full object-cover object-[50%_12%] [mask-image:linear-gradient(to_right,transparent_0%,black_34%),linear-gradient(to_top,transparent_0%,black_22%)] [mask-composite:intersect]"
+          className="h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent_0%,black_16%)]"
         />
       </motion.div>
-      {/* blend + legibility gradients: solid dark on the left, fading over the portrait */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#04070F] via-[#04070F]/80 to-[#04070F]/25 sm:via-[#04070F]/92 sm:to-transparent lg:via-[#04070F]/72 lg:to-[#04070F]/10" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#04070F] via-transparent to-[#04070F]/45" />
+      {/* legibility: solid dark behind the text on the left */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#04070F] via-[#04070F]/30 to-transparent lg:via-[#04070F]/35" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#04070F] via-transparent to-transparent sm:to-[#04070F]/35" />
       <div className="grain absolute inset-0 -z-10" />
 
       <motion.div style={{ opacity: fadeOut }} className="relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-center px-5 pb-8 pt-28 lg:px-12 lg:pb-10">
