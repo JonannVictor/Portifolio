@@ -120,7 +120,7 @@ function Nav() {
   const links = [['Work', '#projects'], ['Models', '#models'], ['Process', '#process'], ['Why me', '#why-work-with-me'], ['Contact', '#contact']]
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className="border-b border-white/[0.07] bg-[#04070F]/72 backdrop-blur-xl">
+      <div className="border-b border-white/[0.07] bg-[#04070F]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 lg:px-12">
           <a href="#top" className="group flex items-center gap-3">
             <img src={withBase('branding/hineni-logo.jpg')} alt="" className="h-10 w-10 rounded-full object-cover ring-1 ring-[#D9A441]/60 transition duration-500 group-hover:rotate-[8deg]" />
@@ -147,6 +147,7 @@ function Nav() {
         {open && (
           <nav className="border-t border-white/10 px-5 py-3 lg:hidden">
             {links.map(([l, h]) => <a key={h} onClick={() => setOpen(false)} href={h} className="block py-3 text-xl font-bold">{l}</a>)}
+            <a href={withBase(profile.resumeUrl)} download onClick={() => setOpen(false)} className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#D9A441] px-5 py-2.5 font-bold text-[#07101F]">Resume <Download className="h-4 w-4" /></a>
           </nav>
         )}
       </div>
@@ -173,13 +174,13 @@ function Hero() {
       {/* cut-out portrait (transparent PNG-style) on the right, over the dark background */}
       <div className="absolute inset-y-0 right-0 -z-10 w-[70%] bg-[radial-gradient(560px_560px_at_72%_42%,rgba(217,164,65,0.20),transparent_68%)] lg:w-[52%]" />
       <motion.div
-        className="absolute bottom-0 right-0 -z-10 h-[54%] w-[86%] sm:h-[78%] sm:w-[58%] lg:h-[94%] lg:w-[46%]"
+        className="absolute bottom-0 right-[-14%] -z-10 h-[46%] w-[72%] opacity-90 sm:right-0 sm:h-[78%] sm:w-[58%] sm:opacity-100 lg:h-[94%] lg:w-[46%]"
         style={{ y: photoY, scale: photoScale }}
       >
         <img
           src={withBase('jonann-cutout.webp')}
           alt="Jonann Victor"
-          className="h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent_0%,black_16%)]"
+          className="h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_top,transparent_0%,black_16%)] sm:object-center"
         />
       </motion.div>
       {/* legibility: solid dark behind the text on the left */}
@@ -206,7 +207,7 @@ function Hero() {
         </motion.div>
 
         <motion.div style={{ x: titleX }}>
-          <p className="mb-5 font-mono text-xs uppercase tracking-[0.34em] text-[#EBC06A]">
+          <p className="mb-5 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.22em] text-[#EBC06A] sm:text-xs sm:tracking-[0.34em]">
             <LineReveal delay={0.25}>Jonann Victor — Portfolio ©2026</LineReveal>
           </p>
           <h1 className="max-w-[11ch] text-[13.8vw] font-black uppercase leading-[0.86] tracking-[-0.035em] sm:text-[11.5vw] lg:text-[6.9rem] xl:text-[7.8rem]">
@@ -267,19 +268,30 @@ function Hero() {
 
 function Models() {
   const ref = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [shift, setShift] = useState(0)
+  useEffect(() => {
+    const measure = () => {
+      const track = trackRef.current
+      if (track) setShift(Math.max(0, track.scrollWidth - window.innerWidth))
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
   const { scrollYProgress } = useScroll({ target: ref })
-  const x = useTransform(scrollYProgress, [0, 1], ['1%', '-62%'])
+  const x = useTransform(scrollYProgress, [0, 1], [0, -shift])
   const barScale = useSpring(scrollYProgress, { stiffness: 80, damping: 24 })
 
   return (
     <section id="models" className="relative">
       <div ref={ref} className="relative h-[280vh]">
-        <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden py-20">
+        <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-8 pt-24">
           <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-12">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#D9A441]">
-                  <span>(01)</span><span className="h-px w-14 bg-[#D9A441]/60" /><span>Live showcase — keep scrolling</span>
+                  <span>(01)</span><span className="h-px w-14 bg-[#D9A441]/60" /><span className="leading-relaxed">Live showcase — keep scrolling</span>
                 </div>
                 <h2 className="mt-5 text-[42px] font-black leading-[0.98] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
                   11 models,<br /><span className="font-serif font-normal italic text-[#EBC06A]">working online.</span>
@@ -291,7 +303,7 @@ function Models() {
             </div>
           </div>
 
-          <motion.div style={{ x }} className="mt-12 flex w-max gap-5 pl-5 pr-[12vw] lg:pl-12">
+          <motion.div ref={trackRef} style={{ x }} className="mt-10 flex w-max gap-5 pl-5 pr-5 lg:mt-12 lg:pl-12 lg:pr-12">
             {models.map((m, i) => (
               <a
                 key={m.name} href={m.href} target="_blank" rel="noreferrer"
@@ -328,8 +340,8 @@ function Models() {
             <div className="h-px w-full bg-white/10">
               <motion.div className="h-px origin-left bg-[#D9A441]" style={{ scaleX: barScale }} />
             </div>
-            <div className="mt-3 flex justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
-              <span>Scroll</span><span>{modelNames.join(' · ')}</span>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-8 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/40">
+              <span className="shrink-0 text-[#D9A441]/80">Scroll →</span><span className="min-w-0">{modelNames.join(' · ')}</span>
             </div>
           </div>
         </div>
@@ -436,7 +448,7 @@ function IndexProject({ p, index }: { p: CaseStudy; index: number }) {
         <span className="font-mono text-sm text-[#D9A441]">{String(index).padStart(2, '0')}</span>
         <span className="min-w-0">
           <span className="block truncate text-2xl font-black tracking-tight transition duration-500 group-hover:translate-x-2 group-hover:text-[#EBC06A] sm:text-4xl">{p.name}</span>
-          <span className="mt-1 block truncate text-sm text-white/60">{p.tagline}</span>
+          <span className="mt-1 block text-sm leading-snug text-white/60 sm:truncate">{p.tagline}</span>
         </span>
         <span className="flex items-center gap-4">
           <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 md:block">{p.techStack.slice(0, 3).join(' · ')}</span>
@@ -485,8 +497,8 @@ function Stack() {
       </div>
       <div className="mt-14 space-y-1">
         {rows.map(([label, items], i) => (
-          <DriftRow key={label} range={i % 2 === 0 ? 70 : -70}>
-            <div className="flex items-baseline gap-6 whitespace-nowrap px-5 lg:px-12">
+          <DriftRow key={label} range={i % 2 === 0 ? 36 : -36}>
+            <div className="flex items-baseline gap-6 whitespace-nowrap px-14 lg:px-24">
               <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#D9A441]">{label}</span>
               {items.map(item => (
                 <span key={item} className="text-4xl font-black tracking-tight text-white/90 transition hover:text-[#EBC06A] sm:text-6xl">
@@ -617,7 +629,7 @@ function Footer() {
             ))}
           </div>
         </Reveal>
-        <div className="mt-24 flex flex-col justify-between gap-2 border-t border-white/10 pt-7 text-left font-mono text-xs text-white/40 sm:flex-row">
+        <div className="mt-24 flex flex-col justify-between gap-2 border-t border-white/10 pt-7 text-left font-mono text-xs text-white/40 sm:flex-row lg:pr-28">
           <p>© {year} {profile.name}. All rights reserved.</p>
           <p>Built with React, TypeScript & Tailwind CSS.</p>
         </div>
